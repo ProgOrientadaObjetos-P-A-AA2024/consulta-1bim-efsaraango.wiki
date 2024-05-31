@@ -214,9 +214,30 @@ Definición: Una lista es una colección ordenada de elementos que puede contene
 Sintaxis: Se definen utilizando corchetes '[]'.
 Mutabilidad: Las listas son mutables, lo que significa que sus elementos pueden ser modificados después de su creación.
 ejemplo:
-<pre><code>lista = [1, 2, 3, "a", "b", "c"]
-lista[0] = 10  # Modificar el primer elemento
-print(lista)  # Salida: [10, 2, 3, "a", "b", "c"]</code></pre>
+<pre><code>
+#Crear una lista de números
+numeros = [1, 2, 3, 4, 5]
+print(numeros)
+
+#Agregar un nuevo número a la lista
+numeros.append(6)
+print(numeros)
+
+#Eliminar un número de la lista
+numeros.remove(3)
+print(numeros)
+</code></pre>
+<pre><code>
+#Crear una lista con diferentes tipos de datos
+lista = ["UPTL", 3.7, True, [1, 2, 3]]
+print(lista)
+
+#Modificar un elemento de la lista
+lista[ 1 ] = 3.8
+print(lista)
+#Acceder a un subelemento de la lista anidada
+print(lista[ 3 ][ 1 ])
+</code></pre>
 Usos comunes: Almacenar conjuntos de datos que pueden cambiar, realizar operaciones de filtrado, mapeo y reducción de datos.
 
 *Tuplas (tuple)*
@@ -228,4 +249,13 @@ ejemplo:
 tupla = (1, 2, 3, "a", "b", "c")
 #tupla[0] = 10  #Esto generaría un error, ya que las tuplas no se pueden modificar
 print(tupla)  # Salida: (1, 2, 3, "a", "b", "c")</code></pre>
+<pre><code>
+#Crear una tupla de frutas
+frutas = ("manzana", "banana", "cereza")
+print(frutas)
+#Intentar modificar un elemento (esto causará un error)
+#frutas[ 1 ] = "pera"
+#Acceder a un elemento de la tupla
+print(frutas[ 1 ])
+</code></pre>
 Usos comunes: Almacenar datos que no deben cambiar, como coordenadas (x, y), datos constantes, o como claves en diccionarios debido a su inmutabilidad.
