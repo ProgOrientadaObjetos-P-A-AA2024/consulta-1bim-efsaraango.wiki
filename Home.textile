@@ -1,0 +1,231 @@
+*Implementación de clases*
+
+Las clases son subconjuntos de los objetos y son elementos importantes para programas en java. Estos elementos sirven para crear moldes o plantillas que pueden ser repetidas para categorizar objetos con atributos similares.
+Hay que saber diferenciar entre objetos y clase en Java.
+Toda clase es un objeto en Java, pero no todo objeto es una clase. 
+Para explicar esto tomaremos un ejemplo de gatos y su raza “Todos los gatos persas son gatos, pero no todos los gatos son persas”. 
+Cada elemento dentro de la clase “gato” compartirá atributos, pero poseerá diferentes valores, como un nombre específico y otras características.
+*Tenemos distintos tipos de clases*
+*Publicas:* las clases públicas son aquellas que pueden ser reutilizadas en otras clases y que, por tanto, son accesibles desde distintas partes del código.
+*Privadas:* las clases privadas son aquellas que solo pueden utilizarse dentro del paquete correspondiente a su cuerpo. Significando que no son accesibles desde otra parte del código, tampoco pueden ser utilizadas por otras clases dentro de un mismo conjunto
+*Finales:* son aquellas que designan el término de una cadena de herencia. Es decir, se utiliza para cerrar un conjunto de clases hiladas que generalmente son públicas
+*Abstractas:* con aquellas que sirven para integrar un método abstracto. Cuando una clase tiene un elemento, atributo o método abstracto es imposible instanciarlo. Solo sería necesario que se haga la declaración. 
+*Para crear una clase en Java*
+*Define los modificadores:* Estos elementos dictan el tipo de acceso que puede tener una clase, ya sea publica o privada, final o abstracta. En este caso como ejemplo será “public”.
+*Inserta la palabra reservada:* se utilizara el termino “<<class>>” dentro del código, para indicar que se esta introduciendo una clase. En este caso como ejemplo será: “public class”.
+*Declara un nombre:* es el identificador de una clase, generalmente inicia con una letra mayúscula. En este caso como ejemplo sera: “plublic class Gato”
+*Escribe el cuerpo:* insertamos el contenido de la clase y se define que comportamiento, interfaces y acciones debe llevar a cabo. En este caso como ejemplo será:<pre><code>
+Public class Gatos{
+ string raza;
+ string color;
+ string nombre;
+}</code></pre>
+<pre><code>
+Public class Peroo{
+ string raza;
+ int anios;
+ string nombre;
+}</code></pre>
+
+*Implementación de objetos*
+
+
+Un objeto en Java es una entidad que representa información sobre una cosa dentro del código de un programa, los objetos en el lenguaje de java con instancias o miembros de una clase definida, que esta compuesta por propiedades, atributos y características que los distinguen del resto.
+Los objetos en Java tienen tres características primarias: 
+*Identidad:* la identidad de un objeto es un identificador único, tal como la dirección de almacenamiento, el ID del usuario o el nombre.
+*Estado:* el estado controla aspectos específicos del objeto. Por ejemplo, si se quiere describir un ventilador, se puede tener los estados <<encendido>>, <<apagado>> o <<alta potencia>>
+Comportamiento: se relaciona con los estados en cuanto que estos modifican el comportamiento del objeto. Sirve para describir lo que hacen los objetos referidos.
+Estas tres características trabajan en conjunto. No puede tener un objeto sin nombre, tampoco puedes tener un comportamiento sin un estado.
+Hay que tener en cuenta que Java es un lenguaje de programación orientada a objetos, todos los elementos que utilizamos en este lenguaje son objetos. Lo que los distingue es que cada uno tiene un nombre diferente y pertenece a una clase única. 
+*¿Como crear un objeto en Java?*
+Para crear una instancia dentro de una clase, primero se identifica en cual de ellas quieres crear un objeto.
+Como ejemplo: una buena estrategia es empezar creando una clase para los automóviles.
+<pre><code>
+public class Automovil{
+ private String NoSerie;
+ private boolean Encendido;
+ private int velocidad;
+ public Automovil(String NoSerie) {
+  NoSerie = NoSerie;
+ }
+ public void EstablecerEncendido(boolean ence) {
+  Encendido = ence;
+ }
+ public boolean ObtenerEncendido() {
+  return Encendido;
+ }
+ public void EstablecerVelocidad(int velo) {
+  velocidad = velo;
+ }
+ public int ObtenerVelocidad() {
+  return velocidad; 
+ }
+}
+</code></pre>
+<pre><code>
+public class Persona {
+    private String nombre;
+    private int edad;
+    private double altura;
+    // Constructor
+    public Persona(String n, int e, double a) {
+        nombre = n;
+        edad = e;
+        altura = a;
+    }
+    public void establecerNombre(String n) {
+       nombre = n;
+    }
+    public String obtenerNombre() {
+        return nombre;
+    }
+    public void establecerEdad(int e) {
+       edad = e;
+    }
+    public int obtenerEdad() {
+        return edad;
+    }
+    public void establecerAltura(double a) {
+        altura = a;
+    }
+    public double obtenerAltura() {
+        return altura;
+    }
+
+}
+</code></pre>
+
+En este ejemplo, se puede notar que hemos ingresado la información esencial para instanciar un objeto dentro de la clase: su identidad (número de serie), su estado (encendido) y su comportamiento (velocidad). Ahora se creara el objeto que nos interesa.
+
+<pre><code>
+public class Main {
+ public static void main(String[ ] args) {
+
+  Automovil myAutomovil = new Automovil("vhjujhm16513hgtfs5rf82f");
+
+  myAutomovil.EstablecerEncendido( );
+  myAutomovil.velocidad = 35;
+
+  String automovilSerie = "El No de Serie de mi automovil es: " + myAutomovilSerie;
+
+  String automovilEstado = " El estado de funcionamiento de mi automóvil es:" + myAutomovil.EstablecerEncendido;
+
+  String automovilVelocidad = " Velocidad actual: " + myAutomovil.velocidad;
+  System.out.println(automovilSerie);
+  System.out.println(automovilEstado);
+  System.out.println(automovilVelocidad);
+
+ }
+}
+</code></pre>
+
+En este ejemplo creamos un objeto persona de la misma manera ingresamos la información esencial para instanciar un objeto
+
+<pre><code>
+public class Main {
+    public static void main(String[] args) {
+        //Crear un objeto de la clase Persona
+        Persona persona = new Persona("Juan", 30, 1.75);
+
+        persona.establecerNombre("Carlos");
+        persona.establecerEdad(35);
+        persona.establecerAltura(1.80);
+
+        String personaNombre = "El nombre de la persona es: " + persona.obtenerNombre();
+        String personaEdad = " La edad de la persona es: " + persona.obtenerEdad();
+        String personaAltura = " La altura de la persona es: " + persona.obtenerAltura() + " metros";
+
+        System.out.println(personaNombre);
+        System.out.println(personaEdad);
+        System.out.println(personaAltura);
+    }
+}
+</code></pre>
+
+Con este código se creó una clase principal. Incluso se dio instrucciones al programa de imprimir el objeto una vez se haya llenado los campos solicitados. A partir de este punto, para crear objetos únicamente se deberá escribir una línea de código como la siguiente, indicando una nueva instanciación: 
+<pre><code>Automovil myAutomovil = new Automovil("defhehfi11215");</code></pre>
+Automaticamente el Sistema creará un objeto nuevo con ese número de serie, que funcionara como un indicador único. 
+
+
+*Implementación de constructores*
+
+
+En programación orientada a objetos, un constructor es un método especial que se utiliza para inicializar un objeto recién creado y asignarle valores iniciales a sus variables de instancia.
+Es decir, un constructor es una función que se ejecuta automáticamente cuando se crea un objeto de una clase específica.
+*Función de un constructor en Java*
+Un constructor sirve para inicializar el objeto y establecer sus propiedades y valores predeterminados. Tiene el mismo nombre que la clase y no cuenta con ningún valor de retorno, ya que su función principal es inicializar el objeto y no devolver ningún valor
+Además, un constructor puede aceptar argumentos, lo que permite configurar el objeto con valores específicos al momento de su creación. Antes de definir un constructor en la programación orientada a objetos, es necesario definir la clase que contiene el constructor. La clase es el «molde» a partir del cual se crearán los objetos, y es en la definición de la clase donde se establecen las propiedades y los métodos que los objetos podrán utilizar.
+*Tipos de constructores*
+Existen dos tipos de constructores que se pueden utilizar y depende de las necesidades de la clase y de los objetos que se van a crear.
+*Constructores predeterminados (default constructor)*
+El constructor predeterminado lo proporciona automáticamente Java en caso de que no se defina ningún constructor explícitamente en la clase. Este constructor no toma ningún parámetro y su cuerpo está vacío.
+*Constructor parametrizado (parameterized constructor)*
+El constructor parametrizado toma uno o más parámetros y se utiliza para inicializar los miembros de datos de la clase con valores específicos proporcionados por el usuario. Un constructor parametrizado debe definirse explícitamente en la clase y se utiliza para crear objetos con diferentes estados y comportamientos, en función de los valores proporcionados en los parámetros.
+Ejemplo de creación de un constructor predeterminado y constructor parametrizado
+<pre><code>public class Carro {
+ String marca;
+ double kilometraje;
+ String color;
+ String diseno;
+ int anoFabricacion;
+
+ //  Constructores predeterminado
+ public class Carro{
+ }
+ // Constructor parametrizado
+ public class Carro( String m, double k, String c, String d,int anoFabri){
+  marca = m;
+  kilometraje = k;
+  color = c;
+  diseno = d;
+  anoFabricacion = anoFabrica;
+ }
+}</code></pre>
+
+<pre><code>
+public class Persona {
+    String nombre;
+    int edad;
+    double altura;
+    String genero;
+    String ocupacion;
+
+    // Constructor predeterminado
+    public Persona() {
+    }
+
+    // Constructor parametrizado
+    public Persona(String n, int e, double a, String g, String o) {
+        nombre = n;
+        edad = e;
+        altura = a;
+        genero = g;
+        ocupacion = o;
+    }
+}
+</code></pre>
+
+*Python*
+
+
+En Python, las estructuras de datos listas (list) y tuplas (tuple) son fundamentales para almacenar y manipular colecciones de elementos.
+*Listas (list)*
+Definición: Una lista es una colección ordenada de elementos que puede contener diferentes tipos de datos.
+Sintaxis: Se definen utilizando corchetes '[]'.
+Mutabilidad: Las listas son mutables, lo que significa que sus elementos pueden ser modificados después de su creación.
+ejemplo:
+<pre><code>lista = [1, 2, 3, "a", "b", "c"]
+lista[0] = 10  # Modificar el primer elemento
+print(lista)  # Salida: [10, 2, 3, "a", "b", "c"]</code></pre>
+Usos comunes: Almacenar conjuntos de datos que pueden cambiar, realizar operaciones de filtrado, mapeo y reducción de datos.
+
+*Tuplas (tuple)*
+Definición: Una tupla es una colección ordenada de elementos que también puede contener diferentes tipos de datos.
+Sintaxis: Se definen utilizando paréntesis ().
+Inmutabilidad: Las tuplas son inmutables, lo que significa que una vez creadas, sus elementos no pueden ser modificados.
+ejemplo:
+<pre><code>
+tupla = (1, 2, 3, "a", "b", "c")
+#tupla[0] = 10  #Esto generaría un error, ya que las tuplas no se pueden modificar
+print(tupla)  # Salida: (1, 2, 3, "a", "b", "c")</code></pre>
+Usos comunes: Almacenar datos que no deben cambiar, como coordenadas (x, y), datos constantes, o como claves en diccionarios debido a su inmutabilidad.
